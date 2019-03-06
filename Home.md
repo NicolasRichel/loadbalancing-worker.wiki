@@ -5,6 +5,6 @@
 Here you will find a detailed documentation about this project.  
 See the table of content below.
 
- - [Description](Descritpion)
+ - [Description](Description)
  - [Specification](Specification)
  - [Usage](Usage)
