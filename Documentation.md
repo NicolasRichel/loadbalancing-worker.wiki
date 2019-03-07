@@ -1,8 +1,8 @@
-# Description
+# Documentation
 
 ## Introduction
 
-This page contain a general description of the project.  
+This page contain the general documentation of the project.  
 It is intended to provide an overview of its purpose as well as some technical information.
 
 ## Purpose of this project
@@ -25,4 +25,4 @@ Now imagine that you are able to deploy multiple instances of that back-end serv
 or at least that you can span multiple instances that are accessible from different endpoints.  
 Such a situation could be illustrated by the picture below.
 
-[[]]
+[[/images/schema-1.png | Schema 1]]
