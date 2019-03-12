@@ -20,7 +20,7 @@ of javascript files in their client source code and (optionally) a bit of code o
 
 ## Working principle
 
-### Context
+### 1) Context
 
 Imagine you have an app up and running on the web and this app use a back-end service to manage some data.  
 Now imagine that you are able to deploy multiple instances of that back-end service on different servers
@@ -31,7 +31,7 @@ Such a situation could be illustrated by the picture below.
 
 This is the typical use case of the *loadbalancing-worker*.
 
-### Use Case
+### 2) Use Case
 
 The first idea behind this project is to put a
 [web worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)
@@ -52,7 +52,7 @@ This mechanism is depicted on the next schema.
 to the fact that the app is running in the **main** thread as opposed to the **worker**,
 which is running in its own thread.
 
-### The Worker
+### 3) The Worker
 
 #### Initialization
 
@@ -95,3 +95,15 @@ The principle is very simple :
  - **(2)** The endpoint respond with a **load-pong** response that contain load information
 
 [[/images/schema-4.png | Schema 4]]
+
+#### Lifecycle overview
+
+[[/images/schema-5.png | Schema 5]]
+
+ - **(0)** Worker creation
+ - **(1)** Worker initialization
+ - **(2)** Start load balancing loop
+ - **(3)** Load checking (Scheduled background task)
+ - **(4)** Ask for an endpoint
+ - **(5)** Send request to endpoint
+ - **(6)** Destroy the worker
