@@ -15,7 +15,8 @@ The first section define the vocabulary used in this specification.
 *( not well defined yet )*
 
 Terms to define :  
-'Main', 'Worker', 'Endpoint', 'Server', 'Activation/Deactivation', 'Load Balancing Loop'.
+'Main', 'Worker', 'Endpoint', 'Server', 'Activation/Deactivation', 'Load Balancing Loop',
+'Action', 'Worker State'.
 
 
 ## Worker Interface
@@ -107,7 +108,8 @@ A boolean value indicating whether the load balancing loop is running or not.
 Get the endpoint to which the request should be sent.  
 **> Input :** *(none)*  
 **> Output :**
-An endpoint of the list that was given on initialization.
+If the worker is active return an endpoint of the list that was given on initialization.
+If the worker is not active return `null`.
 
 ### Destroy
 
