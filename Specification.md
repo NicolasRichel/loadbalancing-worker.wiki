@@ -60,9 +60,13 @@ A boolean value indicating whether the worker has been successfully initialzed o
 worker.postMessage({
   msg: 'init',
   config: {
-    servers: ['http://foo.com', 'http://bar.org', 'http://baz.com'], // Mandatory
-    loadBalancingScript: './load-balancing.js',                      // Mandatory
-    interval: 3000                                                   // Optional
+    servers: [                                  // Mandatory
+      'http://foo.com',
+      'http://bar.com',
+      'http://baz.org'
+    ],
+    loadBalancingScript: './load-balancing.js', // Mandatory
+    interval: 3000                              // Optional
   }
 });
 ```
@@ -118,4 +122,12 @@ If a load balancing loop is running then stop it before terminating execution.
 ## Load Balancing Algorithm Definition
 
 To define a load balancing algorithm you have to create javascript file that will
-contain your implementation.
+contain your implementation.  
+You have full control on the load balancing algorithm, that is you can implement
+any algorithm you want.  
+The only constraint is that the file you pass to the worker as *'loadBalancingScript'*
+must contain a function named **loadBalancing**, and that function must have the 
+following signature :
+```ts
+public loadBalancing(servers: string[]): Promise<string>;
+```
