@@ -54,7 +54,7 @@ If a the worker is active then deactivate it.
 A configuration object. This object must contain at least a list of endpoints
 and the path to a load balancing algorithm definition.  
 **> Output :**
-A boolean value indicating whether the worker has been successfully initialzed or not.
+A boolean value indicating whether the worker has been successfully initialized or not.
 
 **Example**
 ```js
