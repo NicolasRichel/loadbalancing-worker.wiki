@@ -12,14 +12,54 @@ The first section define the vocabulary used in this specification.
 
 ## Terminology
 
-*( not well defined yet )*
+**Main :**  
+The main javascript thread in which the client code is executed.  
+It is the the script that will create the worker and communicate with it.
 
-Terms to define :  
-'Main', 'Worker', 'Endpoint', 'Server', 'Activation/Deactivation', 'Load Balancing Loop',
-'Action', 'Worker State'.
+**Worker :**  
+The worker script which is executed in his own thread (parallel to the main one).
+In a more abstract way the worker can be seen as an object that have an internal
+state, and with which it is possible to interact through a set of predefined messages
+that constitute the worker API.
+
+**Worker Configuration :**  
+A set of properties the worker use to do his job.  
+Basically this include the list of available endpoints and the load balancing
+script to use.
+
+**Worker State :** (or *Worker Internal State*)  
+A set of properties that hold information about the current state of the worker.  
+This basically include a boolean indicating the activation state of the worker,
+that is whether the load balancing loop is running or not.
+
+**Action :**  
+A function or method that is used by the worker to modify its state.  
+Ideally the worker state should only be manipulated through action call.  
+In other words worker actions are the set of tasks the worker is able to perform.
+
+**Activation :**  
+Action that consist in starting the load balancing loop.  
+After this action has been successfully performed the worker is said *'active'*.
+
+**Deactivation :**  
+This is the inverse of activation, i.e. action of stopping the load balancing loop.  
+After this action has been successfully performed the worker is said *'inactive'* or *'idle'*.
+
+**Load Balancing Loop :**  
+A timed loop whose each iteration constitute a complete load balancing cycle.  
+This loop can be running (the worker is *active*) or not (the worker is *idle*).
+
+**Load Balancing Cycle :**  
+*( not defined yet )*
+
+**Server :**  
+A physical or virtual machine on the network that can hold several endpoints.
+
+**Endpoint :**  
+A network endpoint that it is possible to communicate with via an URL.
 
 
-## Worker Interface
+## Worker Interface (Worker API)
 
 This section describe the worker interface. That is, the set of action messages
 the worker is able to handle, what parameters should be passed as input with each
@@ -37,7 +77,7 @@ Here is an example of how the client can communicate with the worker :
 ```js
 worker.postMessage({
   msg: 'message',
-  args: {
+  obj: {                    // Can be any object
     value1: 42,
     value2: 'hello world !'
   }
@@ -76,20 +116,21 @@ worker.postMessage({
 
 **> Message :** `'start'`  
 **> Description :**
-Start load balancing loop.
-If a load balancing loop is already running then do nothing.  
+Activate the worker, i.e. start load balancing loop.
+If the worker is already active then do nothing.  
 **> Input :** *(none)*  
 **> Output :**
-A boolean value indicating whether the load balancing loop has been successfully started or not.
+A boolean value indicating whether the worker has been successfully activated or not.
+Return false if the worker was already activated.
 
 ### Deactivation
 
 **> Message :** `'stop'`  
 **> Description :**
-Stop the load balancing loop execution.  
+Deactivate the worker, i.e. stop the load balancing loop.  
 **> Input :** *(none)*  
 **> Output :**
-A boolean value indicating whether the load balancing loop has been successfully stopped or not.
+A boolean value indicating whether the worker has been successfully deactivated or not.
 
 ### Get Activation State
 
@@ -99,7 +140,7 @@ Return the activation state of the worker.
 The worker is active when the load balancing loop is running.  
 **> Input :** *(none)*  
 **> Output :**
-A boolean value indicating whether the load balancing loop is running or not.
+A boolean value indicating whether the worker is active or not.
 
 ### Get Server
 
@@ -116,20 +157,25 @@ If the worker is not active return `null`.
 **> Message :** `'destroy'`  
 **> Description :**
 Terminate worker execution.
-If a load balancing loop is running then stop it before terminating execution.  
+If the worker is active then stop it before terminating execution.  
 **> Input :** *(none)*  
 **> Output :** *(none)*
 
 
 ## Load Balancing Algorithm Definition
 
-To define a load balancing algorithm you have to create javascript file that will
+To define a load balancing algorithm you have to create a javascript file that will
 contain your implementation.  
-You have full control on the load balancing algorithm, that is you can implement
+You have full control on the load balancing algorithm, i.e. you can implement
 any algorithm you want.  
 The only constraint is that the file you pass to the worker as *'loadBalancingScript'*
 must contain a function named **loadBalancing**, and that function must have the 
 following signature :
 ```ts
-public loadBalancing(servers: string[]): Promise<string>;
+public loadBalancing(endpoints: string[]): Promise<string>;
 ```
+
+
+## Load Checking
+
+*( not written yet )*
