@@ -50,7 +50,7 @@ A timed loop whose each iteration constitute a complete load balancing cycle.
 This loop can be running (the worker is *active*) or not (the worker is *idle*).
 
 **Load Balancing Cycle :**  
-*( not defined yet )*
+A complete iteration of the load balancing loop.
 
 **Server :**  
 A physical or virtual machine on the network that can hold several endpoints.
@@ -76,7 +76,7 @@ The input is a set of data the worker will need to perform the action.
 Here is an example of how the client can communicate with the worker :
 ```js
 worker.postMessage({
-  msg: 'message',
+  action: 'message',
   obj: {                    // Can be any object
     value1: 42,
     value2: 'hello world !'
@@ -99,7 +99,7 @@ A boolean value indicating whether the worker has been successfully initialized 
 **Example**
 ```js
 worker.postMessage({
-  msg: 'init',
+  action: 'init',
   config: {
     servers: [                                  // Mandatory
       'http://foo.com',
@@ -144,7 +144,7 @@ A boolean value indicating whether the worker is active or not.
 
 ### Get Server
 
-**> Message :** `'get-server'`  
+**> Message :** `'get-endpoint'`  
 **> Description :**
 Get the endpoint to which the request should be sent.  
 **> Input :** *(none)*  
