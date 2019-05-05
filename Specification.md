@@ -142,7 +142,7 @@ The worker is active when the load balancing loop is running.
 **> Output :**
 A boolean value indicating whether the worker is active or not.
 
-### Get Server
+### Get Endpoint
 
 **> Message :** `'get-endpoint'`  
 **> Description :**
