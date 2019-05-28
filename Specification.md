@@ -131,6 +131,7 @@ Deactivate the worker, i.e. stop the load balancing loop.
 **> Input :** *(none)*  
 **> Output :**
 A boolean value indicating whether the worker has been successfully deactivated or not.
+Return false if the worker was already deactivated.
 
 ### Get Activation State
 
