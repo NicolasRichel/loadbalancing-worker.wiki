@@ -53,7 +53,7 @@ This loop can be running (the worker is *active*) or not (the worker is *idle*).
 A complete iteration of the load balancing loop.
 
 **Server :**  
-A physical or virtual machine on the network that can hold several endpoints.
+A physical or virtual machine on the network that can host several endpoints.
 
 **Endpoint :**  
 A network endpoint that it is possible to communicate with via an URL.
@@ -68,18 +68,28 @@ message and what are the data that are returned as output for each message.
 
 ### Message Format
 
-To communicate with the worker the client must send an object containing a 'message'
-part and optionally an 'input' part.  
+To communicate with the worker the client must send an object containing a *'message'*
+part and optionally an *'input'* part.  
 The message tell the worker which action to execute.  
 The input is a set of data the worker will need to perform the action.
 
-Here is an example of how the client can communicate with the worker :
+Here is the definition of the object that should be sent to the worker :
+```ts
+{
+  action: string,  // Message part
+  args?: any       // Input part
+}
+```
+
+Below is an example of how the client can communicate with the worker :
 ```js
 worker.postMessage({
   action: 'message',
-  obj: {                    // Can be any object
-    value1: 42,
-    value2: 'hello world !'
+  args: {
+    obj: {
+      value1: 42,
+      value2: 'hello world !'
+    }
   }
 });
 ```
@@ -100,14 +110,17 @@ A boolean value indicating whether the worker has been successfully initialized 
 ```js
 worker.postMessage({
   action: 'init',
-  config: {
-    servers: [                                  // Mandatory
+  args: {
+    // Mandatory
+    servers: [
       'http://foo.com',
       'http://bar.com',
       'http://baz.org'
     ],
-    loadBalancingScript: './load-balancing.js', // Mandatory
-    interval: 3000                              // Optional
+    // Mandatory
+    loadBalancingScript: './load-balancing.js',
+    // Optional
+    interval: 3000
   }
 });
 ```
