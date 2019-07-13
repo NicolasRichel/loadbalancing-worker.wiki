@@ -8,3 +8,4 @@ See the table of content below.
  - [Documentation](Documentation)
  - [Specification](Specification)
  - [Installation](Installation)
+ - [Tests](Tests)
